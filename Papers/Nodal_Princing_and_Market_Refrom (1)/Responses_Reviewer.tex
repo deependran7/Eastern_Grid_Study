@@ -1,0 +1,492 @@
+%% 
+%% Copyright 2007-2025 Elsevier Ltd
+%% 
+%% This file is part of the 'Elsarticle Bundle'.
+%% ---------------------------------------------
+%% 
+%% It may be distributed under the conditions of the LaTeX Project Public
+%% License, either version 1.3 of this license or (at your option) any
+%% later version.  The latest version of this license is in
+%%    http://www.latex-project.org/lppl.txt
+%% and version 1.3 or later is part of all distributions of LaTeX
+%% version 1999/12/01 or later.
+%% 
+%% The list of all files belonging to the 'Elsarticle Bundle' is
+%% given in the file `manifest.txt'.
+%% 
+%% Template article for Elsevier's document class `elsarticle'
+%% with numbered style bibliographic references
+%% SP 2008/03/01
+%% $Id: elsarticle-template-num.tex 272 2025-01-09 17:36:26Z rishi $
+%%
+\documentclass[preprint,12pt]{elsarticle}
+
+%% Use the option review to obtain double line spacing
+%%\documentclass[preprint,review,12pt]{elsarticle}
+
+%% Use the options 1p,twocolumn; 3p; 3p,twocolumn; 5p; or 5p,twocolumn
+%% for a journal layout:
+%% \documentclass[final,1p,times]{elsarticle}
+%% \documentclass[final,1p,times,twocolumn]{elsarticle}
+%% \documentclass[final,3p,times]{elsarticle}
+%% \documentclass[final,3p,times,twocolumn]{elsarticle}
+%% \documentclass[final,5p,times]{elsarticle}
+%% \documentclass[final,5p,times,twocolumn]{elsarticle}
+
+\bibliographystyle{elsarticle-num}
+
+\usepackage{geometry}
+\usepackage{rotating}
+\usepackage{float}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{graphics}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{lineno}
+\usepackage{longtable}
+\usepackage{fullpage}
+\usepackage{pgf-pie}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{adjustbox}
+\usepackage{threeparttable}
+\usepackage{wrapfig}
+
+
+% Math and Units
+\usepackage{amsmath}
+\usepackage[per-mode=fraction]{siunitx}
+\def\plus{\texttt{+}}
+\def\minus{\texttt{-}}
+\newcommand\scalemath[2]{\scalebox{#1}{\mbox{\ensuremath{\displaystyle #2}}}}
+
+
+
+% Line Numbers
+\usepackage{lineno}
+%\linenumbers
+
+
+% External Documents Management
+\usepackage{xr}
+\makeatletter
+\newcommand*{\addFileDependency}[1]{%
+  \typeout{(#1)}
+  \@addtofilelist{#1}
+  \IfFileExists{#1}{}{\typeout{No file #1.}}
+}
+\makeatother
+
+\newcommand*{\myexternaldocument}[1]{%
+  \externaldocument{#1}%
+  \addFileDependency{#1.tex}%
+  \addFileDependency{#1.aux}%
+}
+\myexternaldocument{Supplementary_Neupane_et_al}
+
+
+\begin{document}
+
+
+
+%% Title, authors and addresses
+
+%% use the tnoteref command within \title for footnotes;
+%% use the tnotetext command for theassociated footnote;
+%% use the fnref command within \author or \affiliation for footnotes;
+%% use the fntext command for theassociated footnote;
+%% use the corref command within \author for corresponding author footnotes;
+%% use the cortext command for theassociated footnote;
+%% use the ead command for the email address,
+%% and the form \ead[url] for the home page:
+%% \title{Title\tnoteref{label1}}
+%% \tnotetext[label1]{}
+%% \author{Name\corref{cor1}\fnref{label2}}
+%% \ead{email address}
+%% \ead[url]{home page}
+%% \fntext[label2]{}
+%% \cortext[cor1]{}
+%% \affiliation{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+
+%% \fntext[label3]{}
+
+\title{Nodal Pricing, Cross-Border Hydropower Trade and Market Reform Review: Insights from Integrated Network Expansion Planning in Eastern Region, Nepal}
+%Toward a Market-Based Power System: Transmission Investment and Regulatory Reform in Nepal's Cross-Border Electricity Trade
+
+%% use optional labels to link authors explicitly to addresses:
+%% \author[label1,label2]{}
+%% \affiliation[label1]{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+%%
+%% \affiliation[label2]{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+
+%\author{Deependra Neupane} %% Author name
+\author{\texorpdfstring{Deependra Neupane\corref{cor1}\fnref{aff}}}
+%% Author affiliation
+\affiliation[aff]{organization={Financial Analysis, Tariff Determination and Consumer Protection Department, Electricity Regulatory Commission},%Department and Organization
+            addressline={Sano Gaucharan}, 
+            city={Kathmandu},
+            postcode={1234}, 
+            state={Bagmati Province},
+            country={Nepal}}
+
+% =============================================================================
+\section{Responses to Reviewer}
+\label{sec:introduction}
+
+\subsection{Review of JUIP-D-26-01712 }
+\subsubsection{Overall assessment} 
+I recommend major revision, and I want to express that the problem is not the idea and it is not the data. The problem is that the results as reported cannot be checked, and in several places they contradict the manuscript's own figures. I found four separate places where a number stated in the text does not appear in the figure the text points to, one place where four of the eight scenarios return identical results, and one place where the optimal capacity is presented as an output of the optimization when it appears to be an assumption. I also found that the objective function as printed does not contain a cost term for the generation capacity that the model builds and that Figure 4 prices. 
+On top of this, the supplementary file was not included in the review package. All seven tables and all six supplementary figures live in that file, which are part of the results.  
+Altogether, these are not presentation problems. A reader cannot tell which numbers the model produced and which were written from memory. That has to be fixed before the technical claims can be assessed at all, and fixing it will require re-running the scenarios and rewriting Sections 4 and 5. 
+There is a second, more structural issue that the authors should think about before revising. The paper's headline finding is that once the network is expanded, the locational marginal price at every hydropower bus converges to the Indian market price. In the model as formulated, that is what has to happen. The generators have no fuel cost, the border is a price-taker at a fixed exogenous price, and the expansion is unconstrained and continuous, so the optimiser will always build enough capacity to remove congestion whenever the export margin exceeds the annualised line cost. The result restates the modelling assumption. It may still be the right answer for Nepal, but the paper does not currently show that, because it never tests the assumption that makes it true. 
+
+\begin{quotation}
+    \textcolor{blue}{"Thank you so much to the reviewer for your rigorous analysis on the study. I have addressed all of your questions and issues thoroughly in the revised version of manuscript."}
+\end{quotation}
+
+\begin{quotation}
+    \textcolor{blue}{"Reviewer is correct on the basis that the problem is not the idea and not an data. In the context of this research, the major problem identification has been done first and than the series of possible solutions based on the infrastructure expansion as well as policy suggestion has been given. This creates a baseline for the policy makers to realize the existing problem of Nepalese power sector more clearly, such as seasonal variation vulnerability, spot market dynamics, lack of infrastructure, seasonal loading variation in transmission line capacity utilization and other relevant policies frameworks for Neplease power sector. And a motivation for researcher to conduct study for whole country for appropriate planning and decision making."}
+\end{quotation}
+
+\begin{quotation}
+    \textcolor{blue}{""}
+\end{quotation}
+
+
+\subsubsection{Main problems} 
+The next five must be resolved before the technical content can be assessed. I would not be able to recommend acceptance on any revision that leaves them open. 
+
+\begin{quotation}
+    \textcolor{blue}{" Thank you so much for the reviewer for your rigorous study, dedication and comment on the manuscript. All the given comments has been accepted and addressed in the revised version of manuscript."}
+\end{quotation}
+
+D1. The objective function has no generation investment cost, but the paper reports one. 
+Equation (1a) on p. 10 sums four terms: generator operating cost, line investment cost, substation investment cost, and the cost of net cross-border exchange. There is no term of the form $c_g,P_{gbar}$. Yet $P_{g bar}$, the newly added generation capacity, is a free non-negative decision variable in (1c) and (1i), and Figure 4 (left panel) reports about Rs 70 billion of capital expenditure under the heading "Hydro Generator", which is by far the largest single investment in the study. 
+
+\begin{quotation}
+    \textcolor{blue}{" Thank your reviewer for your comment and apology for the missing parameters and clarifications in the objective function and the constraints. The following revised section for the Optimization model formulation in section 4.1 has been updated in the revised version of manuscript."}
+\end{quotation}
+
+
+{\color{blue}    
+The objective is to minimize total system costs subject to meeting all constraints of the optimization problem for the selected hourly snapshots for a year described by Eq.~\eqref{eq:power_system_model} that describes a joint capacity expansion and linear optimal power flow (LOPF) framework modeled using PyPSA \cite{brown2017pypsa}. The objective function is composed of investment costs and operational costs, where the operational costs include the marginal costs. However, operation and maintenance costs of the generation and transmission infrastructure are not included in this study. The marginal cost (short run) of RoR-based hydropower is taken as zero \cite{albouy1984guidelines} while the for cross border supply, it has been represented as a generator having marginal cost the market clearing price and the cross border transmission line capacity is subjected to optimization. Yet, the all the generator used for the study are under operation and in different phase of construction, the overall installed capacity has not been use as optimization variable. The total system cost is minimized over all snapshots $t$ and all components of the network, where the snapshot weighting $w^o_t$ represents the duration of each time period in hours which is same for each snapshot for whole year. 
+
+%The indices $g$, $l$, $sub$, $n$, $t$ and $c$ refer to generators, transmission lines, substations, buses, snapshots and independent network cycles, respectively.
+
+\begin{subequations}
+\label{eq:power_system_model}
+\begin{align}
+& \min_{S_l,\,S_{sub}}
+\sum_{g} c_{g} P_{g}
++ \sum_{l} c_{l} S_{l}
++ \sum_{sub} c_{sub} S_{sub}
++ \sum_{t} w^o_t \sum_{g} o_{g} F_{g,t}
+\label{eq:objective_nepal} \\[4pt]
+& \text{subject to:} \nonumber \\[2pt]
+& \sum_{g \in G_n} F_{g,t} - \sum_{b \in \mathcal{B}} K_{n,b}\, F_{b,t} = d_{n,t}
+&& \forall\, n,t \label{eq:nodal_balance_nepal} \\
+& \sum_{b \in \mathcal{B}} C_{c,b}\, X_b\, F_{b,t} = 0
+&& \forall\, c,t \label{eq:kvl_cycles_nepal} \\
+& 0 \leq F_{g,t} \leq \bar{A}_{g,t}\, P_{g}
+&& \forall\, g,t \label{eq:generator_limit_nepal} \\
+& -(S_{l,0} + S_{l}) \leq F_{l,t} \leq (S_{l,0} + S_{l})
+&& \forall\, l,t \label{eq:line_capacity_nepal} \\
+& -(S_{sub,0} + S_{sub}) \leq  F_{sub,t} \leq (S_{sub,0} + S_{sub})
+&& \forall\, sub,t \label{eq:substation_capacity_nepal} \\
+& \theta_{\text{slack},t} = 0
+&& \forall\, t \label{eq:slack_bus_nepal} \\
+& S_{l} \geq 0,\quad S_{sub} \geq 0,\quad P_{g} \geq 0
+&& \forall\, l,sub,g \label{eq:positivity_nepal} \\
+& \sum_{t} w^o_t = 8760 \label{eq:weight_sum_nepal}
+\end{align}
+\end{subequations}
+
+The capital cost terms in Eq.~\eqref{eq:objective_nepal} are the annualized investment costs of generators, lines and substations. The financial indicator for the determination of annuity for different elements has been mentioned in supplementary table............  
+The objective \eqref{eq:objective_nepal} minimizes the sum of annualized investment and operational costs. The generator cost is the annualized capital cost $c_g$ (NRs./MW$\cdot$year) applied to the optimized nominal capacity $P_g$ (MW). The line and substation costs are the annualized costs per unit of new capacity, $c_l$ (NRs./MW$\cdot$year) and $c_{sub}$ (NRs./MVA$\cdot$year), multiplied by the newly added capacities $S_l$ (MW) and $S_{sub}$ (MVA). The operational cost weighs the marginal cost $o_g$ (NRs./MWh) against the dispatch $F_{g,t}$ (MW) of generator $g$ at snapshot $t$, scaled by the snapshot weighting $w^o_t$ (h), which sums to 8760 hours in Eq.~\eqref{eq:weight_sum_nepal} so that operational and annualized capital costs are consistent. Cross-border exchange is represented as a generator whose capacity equals that of the transmission link and whose marginal cost equals the spot market price. The model uses buses $n$, generators $g$ ($G_n$ being those located at bus $n$), lines $l$, substations $sub$, snapshots $t$, and independent cycles $c$ of the network graph. Let $\mathcal{B}$ be the set of passive AC branches, comprising lines $l$ and substation transformers $sub$, with branch flow $F_{b,t}$ equal to $F_{l,t}$ or $F_{sub,t}$. Constraint \eqref{eq:nodal_balance_nepal} requires that, at every bus and snapshot, total generation (including the cross-border generator) minus the net branch outflow equals the demand $d_{n,t}$ (MW). The incidence matrix is $K_{n,b}=+1$ if branch $b$ leaves bus $n$, $-1$ if it enters, and $0$ otherwise.
+
+Lines and transformers carry power according to their impedance, so the flows follow the cycle-based linearized form of Kirchhoff's voltage law in Eq.~\eqref{eq:kvl_cycles_nepal}. Here $C_{c,b}$ is the cycle matrix ($\pm1$ if branch $b$ lies in cycle $c$ and is traversed in or against its reference direction, $0$ otherwise) and $X_b$ is the per-unit series reactance of branch $b$. The reactance is treated as a fixed parameter and is not updated for the expanded line capacity. An iterative update of the line parameters is available in the tool, but it was not used because of its high computational burden and because this study focuses on the thermal capacity of lines for power evacuation. Constraint \eqref{eq:generator_limit_nepal} bounds the dispatch of each generator between zero and its optimized capacity $P_g$, with the upper bound further limited for RoR-based hydropower by the time-varying per-unit availability profile $\bar{A}_{g,t}$ explained in Section 3.2. Constraint \eqref{eq:line_capacity_nepal} limits the flow on each line in both directions to the sum of its existing capacity $S_{l,0}$ and the added capacity $S_l$. Constraint \eqref{eq:substation_capacity_nepal} applies the same two-sided limit to the signed transformer flow $F_{sub,t}$ of each substation, using the existing capacity $S_{sub,0}$ and the added capacity $S_{sub}$. Because only the transformer branch is constrained, throughput is counted once and no absolute value is needed, so the problem remains a linear program. Finally, the slack bus voltage angle $\theta_{\text{slack},t}$ is fixed to zero in Eq.~\eqref{eq:slack_bus_nepal} to remove the rotational degeneracy of the DC power flow, and Eq.~\eqref{eq:positivity_nepal} keeps all capacity variables non-negative.
+
+The conventions and constraints for running the DC optimal power flow are limited to those of the tool used in this study. The study uses the Python for Power System Analysis (PyPSA) software for the optimal power flow formulation, expansion planning and other analyses \cite{brown2017pypsa}. Several previous studies have used PyPSA for optimal power flow and expansion planning \cite{horsch2018linear,odenweller2026remind,tehranchi2025pypsa,schyska2021sensitivity,lindner2025pypsa,petracchin2025strategic,bokde2025pypsa}, and for transmission pricing \cite{koirala2026locational}.
+}
+
+D2. Four of the eight scenarios return identical results, including the security scenario, which the text says changes the flows. 
+In Figure 6, the peak-load power flows reported for the Base, Low IEX, High IEX and Security Constraint scenarios are identical at every labelled point, to the one decimal place printed. 
+For the two price scenarios this may be defensible. If hydro has no fuel cost and the border price stays positive, the system exports to the limit whatever the price is, so the peak-hour flow pattern need not move. If that is the explanation, say so, because it is an interesting result in itself. 
+For the Security Constraint scenario it is not defensible. Section 5.2 states that "security constrained operation reduces peak line loadings and redistributes flows to maintain system reliability under contingency conditions". Figure 6 shows it doing neither. Section 5.1 separately states at l. 402-405 that this scenario requires substantially higher transformer capacities at Dhungesangu, Tingla and Mirchiya, and Figure 4 supports that. A scenario cannot change the required substation ratings while leaving every peak flow unchanged. 
+Please explain how the N-1 requirement was implemented, on which constraint, and show a result in which it binds. At present I cannot tell whether the security scenario was solved at all.
+
+\begin{quotation}
+    \textcolor{blue}{"Than you for the reviewer for the comment. Actually, for the security constraint optimization mentioned in section 4.2, Security constraint scenario is developed from the Base Case, imposing an N-1 contingency requirement on the most heavily loaded transmission line, which basically were found to be 132 kV lines, in the network. For the clarification, for the additional requirement of the transmission line which has been actually solved in the base case and the result shows almost some additional transmission capacity is needed for the security constraint yet the solver shows the transformer capacity have to be increased though. Additionally, security constraint scenario is used to solve the system requirement during the contingency though the figure 6 shows the  yet we cannot apply contingency to one an only cross border line causing the simulation to fail. The figure 6 has been updated for the contingency case to as per you mentioned. The cross border transmissions line outage has not been consider as it crashes the simulation for larger fixed dispatchable unites and being slack bus. Moreover, the following statement has been added in the section 5.2 of revised version of manuscript. Additionally, the following statement has been added in section 4.1 of the revised version of manuscirpt"}
+\end{quotation}
+
+{\color{blue} 
+The contingency analysis for the failure most loaded tranmission line apart the corss border line shown at the end of figure ......is mentioned and it has not cause the cascading failure in the other transmission lines thus depiciint a ......system.}
+
+
+
+D3. The text of Section 5.4 states numbers that do not appear in Figure 7. That section makes four quantitative claims about a figure that shows something different in each case. 
+(a) "the Low Discharge scenario presents the greatest financial vulnerability, hitting a revenue trough of Rs. 8-12 billion alongside severely reduced energy output of 10,00012,000 GWh".  
+(b) In Figure 7 the lowest hydro revenue belongs to Low IEX, at roughly Rs 130 billion, not to Low Discharge. The abstract, Section 6 and the conclusion all rest on Low Discharge being the worst case. On the evidence of Figure 7 the worst case is a price collapse, not a dry year. This reverses one of the paper's three headline findings. 
+(c) "the High IEX scenario ... boosting hydro-specific revenue to Rs. 52-55 billion (a 30-40\% premium over the Base case)". The High IEX bar in Figure 7 is at roughly Rs 265 billion against a Base of roughly Rs 197 billion. 
+(d) "the system even captures Rs. 50 billion in positive import-related revenues through intra-day and inter-seasonal cross-border arbitrage". Every Import bar in Figure 7 is negative, in every scenario. The model has no storage, so it cannot arbitrage between hours in any case: an import at a positive price is a cost in Equation (1a), always. 
+
+\begin{quotation}
+    \textcolor{blue}{"Than you for the reviewer for the comment. And apologies for some numerical errors. The section 5.4 has been updated with following in the revised version of manuscript"}
+\end{quotation}
+
+{\color{blue} 
+
+An analysis of revenue and energy supply dynamics across the modeled scenarios reveals that Nepal operates consistently as a net electricity exporter, with financial outcomes highly dependent on exogenous Indian Energy Exchange (IEX) market prices and climate-driven hydrological variability. Total hydropower revenues range widely from roughly Rs. 130 billion to Rs. 260 billion. The lowest hydropower revenue shown in Figure \ref{fig:hydro_cost_revenue_data} (right) is almost equal to the current revenue of the whole system, Rs. 149 billion \cite{nea_annual_2026}. The High IEX scenario yields the highest financial returns, boosting hydro-specific revenue by about Rs. 52–55 billion (a 30–40\% premium over the Base case) solely due to elevated export prices, as generation volumes remain steady at about 26,000–28,000 GWh, as shown in Figure \ref{fig:revenue_supply}. The greatest financial vulnerability arises under the Low IEX scenario, with a revenue reduction of Rs. 64 billion relative to the Base case. The Low Discharge scenario presents the second greatest financial vulnerability, with revenue falling about Rs. 18 billion below the Base case alongside a severely reduced energy output of about 5,000 GWh, illustrating the system’s acute exposure to dry-year hydrology. Notably, under the High IEX scenario, cross-border trade revenue approaches Rs. 260 billion, which is about 1.6 times the current revenue of the Nepal Electricity Authority \cite{nea_annual_2024}. Moreover, in the High Load Growth scenario, revenue from the internal market is about 50\% higher than in the Base case, reaching about Rs. 45 billion with energy consumption of about 5,000 GWh, whereas the Low Load Growth scenario shows a reduction of half. 
+
+\begin{figure}[!ht]
+    \centering
+    \includegraphics[width=\linewidth]{Images/Revenue_Energy_Scenario.pdf}
+    \caption{Revenue in Billions and Energy Supply Comparison Across Scenarios}
+    \label{fig:revenue_supply}
+\end{figure}
+
+In fiscal years 2024/25 and 2025/26, NEA earned about Rs. 4.5 billion and an all-time high of Rs. 29.3 billion by exporting about 699 GWh and 2,794 GWh respectively, four times the previous year’s volume, giving an average selling price of about Rs. 8.46 per unit \cite{nea_annual_2024,nea_annual_2026}. Looking at the growing export and cross border trade has shown a positive sign for regional trade. However, binding transmission thermal limits strand available generation, showing that network bottlenecks, rather than resource scarcity alone, are a major constraint on system performance. Crucially, once the proposed grid expansion is in place, generator revenues at hydro-connected buses align directly with IEX clearing prices without internal congestion discounts. This provides a vital signal for project finance, as it effectively shifts future project risk away from domestic transmission constraints and isolates it to pure hydrological and cross-border price volatility.
+
+}
+
+D4. The revenue results, the reported prices and the paper's own central claim cannot all be true at once. I found the next statements in the manuscript that are mutually inconsistent. 
+•	In conclusion section: it happens that once the expansion is built, the locational marginal price at every hydropower bus converges to the Indian market clearing price. 
+•	In section 5.3: the Base case locational marginal price has a median of Rs 1,000-1,500/MWh, and the highest price anywhere in the study is Rs 3,500-4,000/MWh in the High IEX case. 
+If the price at every hydro bus equals the border price, and the border price averages about Rs 7,000/MWh, then a median nodal price of Rs 1,000-1,500/MWh is not possible. The gap is a factor of about five, and it is larger than any plausible effect of the near-zero off-peak hours described at l. 478-480. 
+I suggest checking and explaining if given the case. First, in PyPSA the nodal dual is returned scaled by the snapshot weighting and must be divided by that weighting to be read as a price per MWh. Second, the manuscript uses "Rs." for both Indian and Nepalese rupees without distinguishing them.  
+
+\begin{quotation}
+    \textcolor{blue}{"Than you for the reviewer for the comment. Actually, apologies for mismatch Rs conversion. The comment has been addressed and following section in section 5.3 has been updated in the revised version of manuscript."}
+\end{quotation}
+
+{\color{blue}
+" Figure \ref{fig:marginalprice} presents the LMP duration curves computed across sixteen substations spanning the 132 kV, 220 kV, and 400 kV voltage levels for 8,760 hourly intervals. The High IEX scenario produces the highest nodal prices throughout, with mean LMPs of Rs. 9.3--9.7/kWh across nodes (about 30\% above the Base case), a median of Rs. 7.8/kWh and a 75th percentile of Rs. 14.1/kWh, reflecting the elevated opportunity cost of domestic supply when cross-border market prices are high. Conversely, the Low IEX scenario consistently yields the lowest prices, with mean LMPs of Rs. 4.7--5.1/kWh, a median of Rs. 4.5/kWh and a 75th percentile of Rs. 5.7/kWh, which is roughly 30\% below Base. The Base, Low Discharge and Low Load Growth scenarios are nearly indistinguishable, with means of about Rs. 7.0--7.4/kWh and median prices of Rs. 6.25/kWh. Low Discharge produces results identical to Base at every node, and High Discharge differs only in the variability of the extreme values. High Load Growth raises the mean LMP by less than Rs. 0.1/kWh at most nodes but widens the upper tail, with peaks rising from Rs. 18.5 to 35.8/kWh at Sitalpati and from Rs. 19.2 to 37.0/kWh at Basantapur. Prices are also spatially uniform for most hours. The 400 kV nodes (Tingla, Dudhkoshi, Damak, Mirchiya, Dhungesangu) show low volatility (standard deviation of about Rs. 3.4--3.7/kWh), while the 132 kV and 220 kV nodes in eastern Nepal show far greater dispersion. Congestion-driven extreme prices appear at a few hours at Duhabi (up to Rs. 885/kWh), Biratnagar and Inaruwa (about Rs. 431/kWh), and Koshi (about Rs. 397/kWh), and negative LMPs of Rs. $-$865/kWh at Kabeli and Pinaseghat. The Security Constraint scenario leaves mean prices essentially unchanged (about Rs. 6.9--7.4/kWh) but amplifies these extremes, with maximum prices of Rs. 738--773/kWh at Koshi, Biratnagar, Inaruwa and Jaynagar, negative prices reaching Rs. $-$1,277/kWh at Kabeli and Pinaseghat, and standard deviations roughly 40\% higher at Kabeli and Pinaseghat than in Base.
+
+An analysis of Locational Marginal Prices (LMPs) across Nepal's network reveals that nodal electricity prices are primarily driven by cross-border Indian Energy Exchange (IEX) prices and domestic hydropower availability rather than voltage level or geography. Under normal conditions, 400 kV and 220 kV substations show nearly identical price curves aligned with the IEX clearing price, particularly during the wet-season peak when maximum hydro output flows seamlessly without binding transmission congestion. Price divergence and localized congestion signals only emerge under stressed conditions, such as high-export or low-discharge scenarios. Similarly, 132 kV sub-transmission nodes follow the same overall pricing hierarchy, though flat, low-price profiles under low-demand scenarios point to potential localized generation surpluses and future renewable curtailment risks.
+
+A defining characteristic of this hydro-dominated system is its bimodal price distribution, featuring high peaks during maximum export windows and near-zero troughs during the bottom 10–15\% of off-peak hours. This extreme variation poses structural challenges for cost recovery and utility revenue adequacy, highlighting a critical need for tariff restructuring. Ultimately, because the current network does not generate significant locational scarcity rents, the immediate case for a complex nodal pricing framework is simplified but offers weak investment-location signals. However, as generation expands and bulk transmission lines face heavier utilization, widening price differentials will likely strengthen the eventual transition from a zonal to a nodal market framework." 
+ }
+
+D5. The supplementary file was not supplied, so the paper's central result could not be reviewed. I addition, I would ask the authors to reconsider to split. A paper about nodal pricing should show its price result in the main body. The scenario definition table should also be in the main body, and at present the manuscript contains no tables at all. 
+
+
+\begin{quotation}
+    \textcolor{blue}{"Than you for the reviewer. I had actually added the supplemental file in my first submission. The supplemental file has been added in the main file in the revised version of manuscript."}
+\end{quotation}
+
+\subsubsection{Major comments} 
+M1. The headline finding follows from the assumptions rather than from the data. 
+The paper concludes that the network is "hydrologically constrained rather than electrically constrained" and that prices converge to the Indian price. Given the formulation, this is close to a necessary consequence. Hydro has no fuel cost, so the only thing that can set a price is the border. The border is a price-taker at an exogenous price. Line capacity is continuous, has no upper bound, and carries a linear annualized cost, so the optimizer removes any congestion whose shadow value exceeds that cost. A model built this way will nearly always report an uncontested network priced at the border. 
+
+\begin{quotation}
+    \textcolor{blue}{"Than you for the reviewer for this comment. I agree that the formulation strongly shapes the headline result, and I have revised the text so that the conclusion is stated as conditional on the modeling assumptions rather than as a general finding. The model does not fix where expansion occurs, how much of it is needed, or how much generation is curtailed or spilled. Whether the constraint is hydrological (limited by seasonal availability) or electrical (limited by network capacity) is read from these outputs, and they depend on the data: the availability profiles, the demand, the existing network, and the cost parameters. We have changed the wording from “hydrologically constrained rather than electrically constrained” to “under the assumptions of this model, the system is mainly limited by hydrological availability rather than by network capacity. The following statement has been added in the conclusion section of revised version of manuscript. added as limitations too"}
+\end{quotation}
+
+{\color{blue} %in conclusion part
+
+
+
+}
+
+
+{\color{blue} %% in limitation part of conclusion
+Because expansion is unbounded, the result shows what the network would need in order to be uncongested, not what is buildable. We have added this to the limitations and note that bounds on corridor expansion (right-of-way, permitting, financing) would reintroduce congestion and locational price differences.
+The border is a price-taker at an exogenous price, line capacity is unbounded and continuous, reactance is not updated with expansion, and operation and maintenance costs are excluded. Because expansion is unbounded, the result shows what the network would need in order to be uncongested, not what is buildable. We have added this to the limitations and note that bounds on corridor expansion (right-of-way, permitting, financing) would reintroduce congestion and locational price differences.
+
+}
+
+M2. The 4,100-4,200 MVA cross-border rating is an input, not a result. 
+Section 5.1 presents the optimal rating of the Inaruwa-Purnea corridor as the study's principal investment finding and notes it is near-identical in every scenario, concluding that "this corridor must be built to its maximum technically feasible capacity regardless of which scenario is realized". But Equation (1i) places no upper bound on line capacity. The only thing limiting crossborder transfer is the net transfer capacity in Equation (1g), which is an assumption. The corridor comes out at the same rating in every scenario because the assumed net transfer capacity is the binding limit in every scenario. 
+
+\begin{quotation}
+    \textcolor{blue}{"Than you for the reviewer for this comment. Actually, reviewer is correct on the basis of input given for the optimization model for the rating of cross border. However, as the cross border is also represented a slack generator having the marginal cost equal to the market clearing price as mentioned. Actually, the sizing of this cross border transmission line is also an output of the optimization problem that give the optimal cross border line size for evacuation of the power from the system. For clarification following statement has been added in the Optimization Problem Formulation section in the revised version of manuscript."}
+\end{quotation}
+
+
+{\color{blue}
+ The objective function is composed of investment costs and operational costs, where the operational costs include the marginal costs. However, operation and maintenance costs of the generation and transmission infrastructure are not included in this study. The marginal cost (short run) of RoR-based hydropower is taken as zero \cite{albouy1984guidelines} while the for cross border supply, it has been represented as a generator having marginal cost the market clearing price and the cross border transmission line capacity is subjected to optimization.
+}
+
+M3. Transmission expansion is continuous, and the susceptance does not change when the capacity does.  Line capacity is a continuous variable with a linear cost per MVA. Real transmission comes in circuits at standard ratings, and the cost per MVA falls in steps rather than linearly. A continuous relaxation is a legitimate simplification for a first study, but it must be stated as one, and the paper should say how much the answer changes when the results are rounded to whole circuits.  The more serious point is that Equation (1d) fixes the susceptance $b_l$ while Equation (1e) lets the thermal rating grow. Adding capacity to a corridor in reality means adding conductors or circuits, which changes the susceptance and therefore redistributes flow across the whole network. Holding susceptance fixed while scaling the rating is a known simplification, but it systematically overstates how easily the expanded network relieves congestion, which points in exactly the direction of the paper's main conclusion. 
+
+\begin{quotation}
+    \textcolor{blue} { "Thank you for the reviewer for this really important comment. Reviwer is very true in this situation and there is also feature in pypsa where we can iteratively optimize transmission expansion that considers the line paramter in the analysis. However, using the function takes alot of time for the computation and having limited computation along with having larger scenario, it is very difficult and even crashed the solver. Moreover, Standard linear solvers (like HiGHS or Gurobi) cannot solve bilinear problems efficiently for large systems. To keep the problem strictly linear, PyPSA keeps the per-unit impedance (\(x_{pu}\)) fixed to its original value during standard optimization, effectively treating expansion as "widening the thermal pipe" without altering the physics of the grid. Additionally, in this scale of analsyis of solving the expansion problem and power flow, it is ....." Substation \& Transformer Sizing (\(s_{sub}\)): Substation capacities are typically thermal or transformer limits that do not change loop impedances in the same way meshed transmission wires do. 
+    Several simplifications of the expansion formulation should be noted. First, line and substation capacities are modeled as continuous variables with a linear annualized cost per unit of capacity. This is a continuous relaxation of the actual planning problem, in which capacity is added in discrete circuits of standard rating and the cost per MVA decreases in steps. The relaxation keeps the problem a linear program, which is necessary for the joint expansion of generation, lines and substations over a full year of snapshots. The optimized capacities should therefore be interpreted as indicative capacity needs rather than a final circuit-level design, and rounding to whole circuits would change the reported capacities and costs.
+    Second, the series reactance $X_l$ in the linearized KVL constraint \eqref{eq:kvl_cycles_nepal} is a fixed parameter and does not change with the expanded capacity $S_l$. In practice, adding conductors or parallel circuits changes the reactance of a corridor and redistributes power flow across the network. For parallel circuits of the same type, the reactance would scale approximately as $X_l^{0}\,S_{l,0}/(S_{l,0}+S_l)$, which would make the constraint nonlinear. Capturing this effect requires iteratively updating $X_l$ and re-solving the model until the capacities converge, which was not feasible within the computational resources available for this study. As a result, an expanded corridor does not attract the additional flow it would carry in the physical network, and the flow allocation and the location and size of the expansion may differ from those of a model with consistent reactance. The expansion results are therefore a first-order estimate, and iterative reactance updating together with discrete circuit sizing is left for future work. }
+\end{quotation}
+
+M4. The substation constraint appears to double count throughput. Equation (1f) requires the sum of the absolute flows on all lines incident to a substation to be at most the substation capacity. At a substation, power that comes in also goes out, so summing the absolute flow on every incident line counts each megawatt roughly twice. The standard forms are either half that sum, or the sum over transformer branches only. 
+If Equation (1f) is what was solved, the substation ratings in Figure 4 are roughly twice what the model intends, and the substation share of the investment cost is correspondingly overstated. Please check this and state the convention. 
+A second point: the absolute value in (1f) is not linear. Please say how it was linearized, since this determines whether the problem solved was in fact a linear program. 
+
+\begin{quotation}
+    \textcolor{blue}{"Than you for the reviewer"}
+\end{quotation}
+
+
+{\color{blue} Each substation is represented by its transformer branch, whose signed flow $F_{sub,t}$ (MVA) at snapshot $t$ is bounded in both directions by the sum of the existing substation capacity $S_{sub,0}$ and the newly added capacity $S_{sub}$, as in Eq.~\eqref{eq:substation_capacity_nepal}. Since only the flow through the transformer branch is constrained, power passing through the substation is counted once rather than twice, and no absolute value is required. The constraint is therefore linear, and the optimization remains a linear program. Let $\mathcal{B}$ be the set of passive AC branches, comprising transmission lines $l$ and substation transformers $sub$, with branch flow $F_{b,t}$ equal to $F_{l,t}$ or $F_{sub,t}$. The incidence matrix is defined as $K_{n,b}=+1$ if branch $b$ leaves bus $n$, $-1$ if it enters bus $n$, and $0$ otherwise, so that $\sum_b K_{n,b}F_{b,t}$ is the net power flowing out of bus $n$. The cycle matrix $C_{c,b}$ is $+1$ or $-1$ if branch $b$ belongs to cycle $c$ and is traversed in or against its reference direction, and $0$ otherwise, and $X_b$ is the per-unit series reactance of branch $b$. Reactive power is neglected, so the substation capacity in MVA is equated to active power in MW (unity power factor).}
+
+M5. Run-of-river availability appears to be built the wrong way round. Section 3.2 says a 45\% flow exceedance level was adopted and that "the discharge data were normalized against their respective maximum values to yield a dimensionless annual flow factor time series" and this series is used as the per-unit availability $p_bar_g,t$ in Equation (1c). 
+Please state the design flow and rated capacity assumptions per plant, and confirm which normalization was used. 
+
+\begin{quotation}
+    \textcolor{blue}{"Than you for the reviewer. The subsection \ref{sec:hydropower Generation} has been rewritten as per following in the revised version of manuscript."}
+\end{quotation}
+
+{\color{blue} 
+On the supply side, this study considers only planned and operation Run-of-River (RoR) type hydropower plants that are currently under construction within Zone 5 taken from \cite{doed}. The technical specifications and installed capacities of the considered hydropower plants are detailed in Table \ref{tab:generator_data}. The geographic locations of both operational and under-construction hydropower facilities, together with their planned points of grid interconnection and associated transmission infrastructure, are shown in Figure \ref{fig:mainfigure}. Since RoR hydropower generation is entirely dependent on available river discharge and exhibits strong seasonal variability, representative river flow data were taken from sample of the river of Eastern Region from the database provided by ICIMOD that uses the precipitation forecasts from the High-Impact Weather Assessment Toolkit (HIWAT) as inputs into the Routing Application for Parallel computation of Discharge (RAPID) hydrological model to estimate stream flow in the river network \cite{icimod_streamflow_nepal}. The sampled discharge data for key river locations are presented in Figure \ref{fig:hydrodischarge}(a). To construct the annual generation profile, a flow exceedance level of 45\% was adopted and the discharge data were normalized against their respective maximum values to yield a dimensionless annual flow factor time series, as shown in Figure \ref{fig:hydrodischarge}(b). As multiple discharge samples were available for several river locations, the mean flow profile together with the associated standard deviation band is presented in Figure \ref{fig:hydrodischarge}(c), providing a statistical characterization of hydrological uncertainty across the modeled generation portfolio.
+}
+
+M6. The Low Discharge scenario changes almost nothing, which needs explaining. A 7\% annual energy change is not what "the lower bound of the hydrological data distribution" should produce in a run-of-river system in a country whose dry season output is well known to collapse. 
+
+\begin{quotation}
+    \textcolor{blue}{"Than you for the reviewer for the comment. Actually, the optimization has been performed for the whole year, hence considering the adequate generation during the wet season, the infrastructure has been optimized on the basis of peak power flow hence, there seems to have no any changes in the infrastructure context, however, in the generation and revenue the effect is tremendous. Yet it has nothing chaged in the infrastructure but have change in the possible revenue from the energy. This study have clearly shown taht our infrastrucuter will be built for wet season however would not be fully utillized all round year making the investment cost and the charges related to use of transmission service would relatively high. The following statement has been added in the section 5.1"}
+\end{quotation}
+
+M7. The stated research gap is not the gap the paper closes. Section 2.5 says existing work 
+"rarely address the combined challenge of nodal pricing, tie-line flow enforcement, and multi country regulatory harmonization within a single OPF framework" and that a barrier is "the diversity of regulatory frameworks across neighboring countries - each with distinct market clearing mechanisms, grid codes, and pricing conventions". 
+The model does not represent any of that. India appears as one price series and one transfer limit. There is no second market, no second grid code, and no regulatory interaction. The gap statement promises a multi-jurisdictional model and the paper delivers a single-system model with an exogenous price boundary, which is a perfectly reasonable thing to build but is not the same thing. 
+
+\begin{quotation}
+    \textcolor{blue}{"Than you for the reviewer. Existing studies rarely combine nodal pricing, joint expansion of transmission lines and substations, and cross-border trade priced at an external spot market within a single optimal power flow framework. This study addresses that gap for the Nepalese system. India is represented as an exogenous boundary, with cross-border exchange modeled as a generator whose capacity equals the tie-line limit and whose marginal cost equals the Indian spot price. The model is therefore a single-system model and does not represent a second market, differing grid codes, or regulatory interaction between jurisdictions. The diversity of regulatory frameworks across neighboring countries, including market clearing mechanisms, grid codes and pricing conventions, remains a barrier to integrated regional modeling, but its representation, together with the response of external prices to Nepalese trade, is beyond the scope of this study and is left for future work. The following statement has been added ... in section .... in revised version of mansucript."}
+\end{quotation}
+
+{\color{blue}
+
+Yet, the low disharge seems to change nothing the capacity result......
+
+}
+
+
+M8. Section 6 is not connected to Sections 4 and 5. Section 6 runs to about six pages and around fifty references and reads as a standalone review. Almost none of it refers back to a model result. The two places where it does are the strongest paragraphs in that section, and they show what the rest could be. 
+The paper would be much stronger if each policy subsection opened with the model result that motivates it.  
+
+\begin{quotation}
+    \textcolor{blue}{"Than you for the reviewer"}
+\end{quotation}
+
+{\color{red}
+
+Section~6 discusses the policy implications of the results in Sections~4 and~5. Each subsection begins with the model result that motivates it, states the policy question that the result raises, and then uses the literature to interpret that question. Policy topics that are not supported by a model result are not discussed here, and those that depend on features outside the model, such as regulatory harmonization between jurisdictions, are listed in the limitations.
+
+\subsection{Transmission investment and planning}
+The model selects [X~MW] of new line capacity and [Y~MVA] of new substation capacity, concentrated on [corridors/substations], and these account for [Z\%] of the annualized system cost (Fig.~\ref{fig:expansion}). This raises the question of how such investments should be prioritized and financed under limited public resources. [Literature on transmission planning and financing, kept only where it bears on this result.] \cite{accountability2019investing}
+
+\subsection{Cross-border trade}
+The model imports [X~GWh] in the dry season and exports [Y~GWh] in the wet season (Fig.~\ref{fig:trade}), and prices at most buses follow the border price in [Z\%] of snapshots. This raises the question of how trade arrangements and price exposure should be managed. [Literature on regional trade and market access.] \cite{ahmed2024cross}
+
+}
+
+M9. The economic parameters behind every cost number are missing. The paper reports annualised investment costs, total capital expenditure of the order of Rs 80 billion, and a wheeling charge built on an annual revenue requirement. None of the parameters needed to compute any of these is given: no discount rate or weighted average cost of capital, no asset lifetimes, no annualisation factor, no price base year, and no treatment of inflation. 
+For a paper in Utilities Policy, whose readers care about the tariff consequences, these are the load-bearing assumptions. 
+
+\begin{quotation}
+    \textcolor{blue}{"Than you for the reviewer for the comment. The economic indicators has been added in the supplementary section of the revised version of manuscript."}
+\end{quotation}
+
+M10. The wheeling charge analysis needs its method stated. Section 5.5 reports charges under "a 40:60 cost recovery split" without saying where that split comes from, how the annual revenue requirement is defined, what return on the asset base is assumed, or over what customer base the charge is recovered. 
+
+\begin{quotation}
+    \textcolor{blue}{"Than you for the reviewer for this fantastic question. Generally, the split is done on the basis of debt-equity ratio of the project. However, for simplicity, as per new open access directive 2083 of Nepal, we have updated the transmission serve charge as per the directive and updated in the revised version of manuscript. The sector 5.3 has been updated with the following in the revised version of manuscript."}
+\end{quotation}
+
+{\color{blue}
+
+Figure \ref{fig:wheeling} presents the transmission service charges disaggregated into energy-based and capacity-based components. Taking the cost of transmission line and substation the annual revenue requirement is evaluated as the sum of the annuitized cost and annual operation and maintenance cost \cite{bhattarai2024evaluation,hamada2011wheeling}. The reference transmission charges are derived from the annual revenue requirement (ARR) of the future expanded network. Because most of the lines and substations considered in this study are future assets, the ARR is calculated for the capacity selected by the model only. Moreover, as the sum of the annualized investment cost of the new lines and substations and an operation and maintenance allowance of 2\% of that cost as per the guideline of Nepal of transmission service charge calculation for national grid \cite{erc_nepal_transmission_grid_2026}:
+\begin{equation}
+\mathrm{ARR} = 1.02\left(\sum_{l} c_{l} S_{l} + \sum_{sub} c_{sub} S_{sub}\right).
+\end{equation}
+The annualized investment cost is based on the capital recovery factor, so the return on the asset base is implicit in the discount rate used for annualization and no separate return on rate base is added. The energy-based charge is obtained by dividing the ARR by the total annual energy $E$ (MWh), and the capacity-based charge by dividing it by the annual peak demand $P^{peak}$ (MW):
+\begin{equation}
+\tau^{E} = \frac{\mathrm{ARR}}{E} \ \text{(NRs./MWh)}, \qquad
+\tau^{P} = \frac{\mathrm{ARR}}{P^{peak}} \ \text{(NRs./MW$\cdot$year)}.
+\end{equation}
+The energy-based charge is intended for short-term transactions, where payment follows the energy transmitted, and the capacity-based charge for long-term arrangements, where capacity is reserved \cite{worldbank2013openaccess,hamada2011wheeling}. The charges are recovered over the total annual energy and the peak demand from the transmission system users. They represent a reference charge for adequate revenue to build the proposed infrastructure and are not a regulated tariff: the O\&M allowance is an assumption, and the charges are not adjusted for losses, congestion or distance. The reference energy charge is approximately NRs.~0.38/kWh across all scenarios. It is lower in months of high hydrological availability and higher in low-hydrology months, because the same energy-recoverable portion of the ARR is spread over a smaller wheeled energy volume. The capacity charge is about NRs.~3.17 million/MW$\cdot$year and varies only modestly between scenarios, since it depends on the system peak dispatch and the reinforcement cost rather than on total energy throughput. The "Low Load Growth" and "Security Constraint" scenarios show relatively higher capacity charges, probably because of lower peak dispatch or larger reinforcement requirements. The "High Discharge" scenario shows a lower dry-season energy charge, consistent with higher dry-season generation availability, which increases the energy base over which the ARR is recovered.
+
+Overall, the energy charge is more sensitive to seasonal hydrological variability, while the capacity charge is more stable and is driven mainly by network reinforcement cost and peak system demand. Pricing methodologies differ between countries, but transmission prices are, at a minimum, determined by the revenue needed to provide adequate cost recovery for existing assets, reinforcements and extensions \cite{worldbank2013openaccess}. Although the analysis above is framed on a wheeling-charge basis, the appropriateness of that basis depends on the underlying transmission investment model. Whether the Transmission Service Charge (TSC) should be levied on an availability basis (NRs./MW) or on a wheeling-charge basis generally depends on the nature of the investor in the transmission line.
+}
+
+
+{\color{blue}
+
+
+}
+
+
+M11. The generation set and the demand horizon do not match. Section 3.2 says only run-ofriver plants currently under construction were included, which excludes about 40 plants already in operation and all storage or reservoir projects. Demand is meanwhile grown four fold or sixfold, and Section 3 quotes a Zone 5 forecast. 
+Excluding reservoir hydro is a significant choice, because dry-season firming is the whole purpose of those projects and dry-season risk is one of the paper's headline conclusions. The paper cannot conclude that Nepal is acutely exposed to dry-year hydrology while excluding the assets built to address it. Please state the planning target year explicitly, justify the exclusions, and at minimum discuss how reservoir projects would change the Low Discharge result. 
+
+\begin{quotation}
+    \textcolor{blue}{"Than you for the reviewer"}
+\end{quotation}
+
+M12. The market design recommendation does not follow the results. Section 5.3 concludes that the network produces no significant locational scarcity rents, that the case for nodal pricing is therefore weak today, and that widening price differentials "will likely strengthen the eventual transition from a zonal to a nodal market framework". Two problems. 
+-	First, this is an honest reading of the results, and it sits awkwardly against a title that leads with nodal pricing. The paper should either say plainly that its result is a negative one for nodal pricing in the near term, which would be a useful and publishable finding, or show the conditions under which the result flips. 
+-	Second, Nepal does not have a zonal market. It has an administered single-buyer tariff, as the paper itself sets out in Section 6.3. A transition "from zonal to nodal" is not the choice on the table. Please restate the recommendation in terms of the institutions Nepal actually has, and sequence it against the open access directive and the long-term power purchase agreements discussed. 
+
+\begin{quotation}
+    \textcolor{blue}{Thank you reviewer for this important  comment.}
+\end{quotation}
+
+{\color{blue}
+The results indicate that the Nepalese network does not produce significant locational scarcity rents under the modeled assumptions, so the case for nodal pricing in the near term is weak. This is a negative result for nodal pricing, and we report it as such. The result is conditional on the model assumptions: line capacity is continuous and unbounded, cross-border exchange is a price-taking generator at an exogenous spot price, and reactance is not updated with expansion. Locational price differences would be expected to reappear if expansion is limited by right-of-way, permitting or financing, if border prices rise or become more volatile, or if demand growth outpaces network reinforcement.
+
+Nepal does not currently operate a zonal market. Power is procured through an administered single-buyer tariff, as discussed in Section~6.3, and the relevant question is how this arrangement should evolve, not whether a zonal market should be replaced by a nodal one. We therefore recommend the following sequence. First, the single-buyer arrangement is retained, since the results do not justify a locational redesign. Second, nodal prices and congestion rents from the model are used as planning and monitoring indicators to guide transmission and substation investment, without being used for settlement. Third, any move toward locational pricing is sequenced after the open access directive is implemented and the existing long-term power purchase agreements are reviewed, since fixed-price contracts limit how far locational signals can influence dispatch and investment. Finally, locational pricing is reconsidered if monitored congestion rents or price differentials exceed an agreed threshold.s
+}
+
+\subsection{Comments from Reviewer 2:}
+The paper addresses the development of hydropower in a province in Nepal, focusing on the required electrical infrastructure as a whole. The paper is nicely structured and beautifully written. I have a few observations for the author's consideration:
+1. Instead of using a linear model to represent the electrical network, the use of a second-order conic convex model would allow for greater accuracy without significantly complicating the solution procedure. Such a convex model would allow for the representation of reactive power, which might have a non-negligible impact on the outcomes.
+
+\begin{quotation}
+    \textcolor{blue}{"Than you for the reviewer"}
+\end{quotation}
+
+{\color{blue}
+adding in limitation section
+}
+
+2. Using a two-stage stochastic model instead of a set of deterministic scenarios would clearly enhance the analysis. Formulating model (1) in this manner is rather simple, and the computational burden should be manageable with current MILP solvers or mixed-integer conic solvers.
+
+\begin{quotation}
+    \textcolor{blue}{"Than you for the reviewer"}
+\end{quotation}
+
+{\color{blue} Add in future work}
+
+3. Providing a description of the data in the main text of the paper would be much appreciated. In particular, a description of Table S6 would help the reader understand the outcomes.
+
+\begin{quotation}
+    \textcolor{blue}{"Than you for the reviewer"}
+\end{quotation}
+
+4. Please clarify how the LMPs are obtained. LMPs are dual variables of the balance constraints in a continuous problem, but the author's problem is not continuous.
+
+\begin{quotation}
+    \textcolor{blue}{"Than you for the reviewer. The model contains only continuous variables: the capacities $P_g$, $S_l$ and $S_{sub}$, the dispatch $F_{g,t}$ and the branch flows $F_{b,t}$. Constraints are linear, with the KVL constraint in its cycle-based linearized form with fixed reactance, and no integer or binary variables, unit commitment or discrete circuit sizes are included. The problem is therefore a linear program, and the locational marginal price (LMP) at bus $n$ and snapshot $t$ is obtained as the dual variable $\lambda_{n,t}$ of the nodal balance constraint \eqref{eq:nodal_balance_nepal}, divided by the snapshot weighting $w^o_t$:
+\begin{equation}
+\mathrm{LMP}_{n,t} = \frac{\lambda_{n,t}}{w^o_t} \qquad \text{(NRs./MWh)}.
+\end{equation}
+It represents the marginal change in total system cost caused by an additional MWh of demand at bus $n$ in snapshot $t$, and is read directly from the solver output. Where the cross-border generator is marginal, the LMP equals the spot price; where line or substation limits bind, it differs by the shadow prices of those limits. Because capacities are optimized jointly with dispatch, the LMPs correspond to long-run marginal prices, in which the congestion rent of an expanded corridor is balanced by its annualized investment cost."}
+\end{quotation}
+
+\bibliography{Bibliography}
+
+\end{document}

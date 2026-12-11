@@ -1,0 +1,22 @@
+name,r_per_length,x_per_length,c_per_length,i_nom,mounting,cross_section,references
+NEA_11kV_Rabbit,0.6427,0.396,9.0,0.17,overhead,50.0,11kV ACSR Rabbit — IEC61089 datasheet values
+NEA_11kV_Dog,0.2792,0.373,9.0,0.26,overhead,100.0,11kV ACSR Dog — IEC61089 datasheet values
+NEA_11kV_Wolf,0.1826,0.361,9.0,0.324,overhead,150.0,11kV ACSR Wolf — IEC61089 datasheet values
+NEA_33kV_Dog,0.2792,0.373,9.5,0.26,overhead,100.0,33kV ACSR Dog — IEC61089 datasheet values
+NEA_33kV_Wolf,0.1826,0.361,9.5,0.324,overhead,150.0,33kV ACSR Wolf — IEC61089 datasheet values
+NEA_33kV_Panther,0.1593,0.353,9.5,0.35,overhead,200.0,33kV ACSR Panther — IEC61089 datasheet values
+NEA_33kV_Zebra,0.0814,0.336,9.5,0.5,overhead,400.0,33kV ACSR Zebra — IEC61089 datasheet values
+NEA_132kV_Panther,0.1593,0.353,10.0,0.35,overhead,200.0,132kV ACSR Panther — IEC61089 datasheet values
+NEA_132kV_Bear,0.1093,0.34,10.0,0.43,overhead,300.0,132kV ACSR Bear — IEC61089 datasheet values
+NEA_132kV_Zebra,0.0814,0.336,10.0,0.5,overhead,400.0,132kV ACSR Zebra — IEC61089 datasheet values
+NEA_132kV_Moose,0.0502,0.322,10.0,0.654,overhead,600.0,132kV ACSR Moose — IEC61089 datasheet values
+NEA_220kV_Zebra,0.0814,0.336,11.0,0.5,overhead,400.0,220kV ACSR Zebra — IEC61089 datasheet values
+NEA_220kV_Moose,0.0502,0.322,11.0,0.654,overhead,600.0,220kV ACSR Moose — IEC61089 datasheet values
+NEA_220kV_Bison,0.037,0.314,11.0,0.76,overhead,800.0,220kV ACSR Bison — IEC61089 datasheet values
+NEA_220kV_Twin_Moose,0.0251,0.287,12.8,1.308,overhead,1200.0,"220kV Twin ACSR Moose bundle — IEC61089, 400mm sub-conductor spacing"
+NEA_220kV_Quad_Moose,0.0126,0.267,13.5,2.616,overhead,2400.0,"220kV Quad ACSR Moose bundle — IEC61089, 400mm sub-conductor spacing"
+NEA_220kV_Twin_Bison,0.0185,0.279,13.0,1.52,overhead,1600.0,"220kV Twin ACSR Bison bundle — IEC61089, 400mm sub-conductor spacing"
+NEA_400kV_Moose,0.0502,0.322,12.0,0.654,overhead,600.0,400kV ACSR Moose — IEC61089 datasheet values
+NEA_400kV_Bison,0.037,0.314,12.0,0.76,overhead,800.0,400kV ACSR Bison — IEC61089 datasheet values
+NEA_400kV_Twin_Moose,0.0251,0.299,12.5,1.308,overhead,1200.0,400kV ACSR Twin Moose — IEC61089 datasheet values
+NEA_400kV_Quad_Moose,0.0126,0.281,13.0,2.616,overhead,2400.0,400kV ACSR Quad Moose — IEC61089 datasheet values

@@ -1,0 +1,33 @@
+name,bus,carrier,type,p_set,q_set,sign,active
+ANARMANI,Anarmani_132,Internal Load,,19.2,14.4,-1.0,True
+BELBARI,Bhadrapur_132,Internal Load,,45.28,33.96,-1.0,True
+BHADRAPUR,Bhadrapur_132,Internal Load,,38.4,28.8,-1.0,True
+BHOJPUR,Dharan_132,Internal Load,,11.2,8.4,-1.0,True
+BIRATNAGAR,Biratnagar_132,Internal Load,,141.28,105.96,-1.0,True
+DAMAK,Damak_132,Internal Load,,38.88,29.16,-1.0,True
+DHANKUTA,Dharan_132,Internal Load,,22.8,17.1,-1.0,True
+DHARAN,Dharan_132,Internal Load,,26.08,19.56,-1.0,True
+DHULABARI,Bhadrapur_132,Internal Load,,19.68,14.76,-1.0,True
+DIKTEL,Okhaldunga_132,Internal Load,,11.2,8.4,-1.0,True
+DUHABI,Itahari_132,Internal Load,,0.0,0.0,-1.0,True
+GAURADAHA,Damak_132,Internal Load,,6.4,4.8,-1.0,True
+ILLAM,Illam_132,Internal Load,,15.2,11.4,-1.0,True
+INARUWA,Inaruwa_132,Internal Load,,32.48,24.36,-1.0,True
+ITAHARI,Itahari_132,Internal Load,,45.76,34.32,-1.0,True
+KHANDBARI,Mirchiya_132,Internal Load,,19.2,14.4,-1.0,True
+OKHALDHUNGA,Mirchiya_132,Internal Load,,8.4,6.3,-1.0,True
+PANCHATHAR,Illam_132,Internal Load,,8.8,6.6,-1.0,True
+RANGELI,Mirchiya_132,Internal Load,,25.6,19.2,-1.0,True
+SOLUKHUMBU,Tingla_132,Internal Load,,0.0,0.0,-1.0,True
+TAPLEJUNG,Illam_132,Internal Load,,12.8,9.6,-1.0,True
+TERHATHUM,Illam_132,Internal Load,,19.2,14.4,-1.0,True
+UDAYAPUR,Lahan_132,Internal Load,,26.4,19.8,-1.0,True
+URLABARI,Damak_132,Internal Load,,19.68,14.76,-1.0,True
+KANCHANPUR,Rupani_132,Internal Load,,12.8,9.6,-1.0,True
+RAJBIRAJ,Rajbiraj_132,Internal Load,,25.6,19.2,-1.0,True
+BODEBARSAIN,Koshi_132,Internal Load,,19.2,14.4,-1.0,True
+LAHAN,Lahan_132,Internal Load,,12.8,9.6,-1.0,True
+SIRAHA,Jaynagar_132,Internal Load,,12.8,9.6,-1.0,True
+MIRCHAIYA,Mirchiya_132,Internal Load,,19.2,14.4,-1.0,True
+YADUKUHA,Mirchiya_132,Internal Load,,19.2,14.4,-1.0,True
+India Demand Purnea,Purnea_400,Purnea Export,,5000.0,0.0,-1.0,True

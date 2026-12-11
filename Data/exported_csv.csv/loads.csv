@@ -1,0 +1,16 @@
+name,bus,carrier,type,p_set
+ANARMANI,Anarmani_132,Internal Load,,0.0
+BHADRAPUR,Bhadrapur_132,Internal Load,,0.0
+BIRATNAGAR,Biratnagar_132,Internal Load,,0.0
+DAMAK,Damak_132,Internal Load,,0.0
+DHARAN,Dharan_132,Internal Load,,0.0
+ITAHARI,Itahari_132,Internal Load,,0.0
+LAHAN,Lahan_132,Internal Load,,0.0
+MIRCHIYA,Mirchiya_132,Internal Load,,0.0
+RUPANI,Rupani_132,Internal Load,,0.0
+RAJBIRAJ,Rajbiraj_132,Internal Load,,0.0
+GODAK,Illam_132,Internal Load,,0.0
+INARUWA,Inaruwa_132,Internal Load,,0.0
+DUHABI,Duhabi_132,Internal Load,,0.0
+JAYANAGAR,Jaynagar_132,Internal Load,,0.0
+India Demand Purnea,Purnea_400,Purnea Export,,5000.0
