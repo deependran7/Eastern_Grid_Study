@@ -1,4 +1,0 @@
-add_cus_dep('tex', 'aux', 0, 'makeexternaldocument');
-sub makeexternaldocument {
-    system("pdflatex --shell-escape \"$_[0]\"");
-}
