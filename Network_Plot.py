@@ -541,8 +541,8 @@ def check_line_loading(network, snapshot=None, limit_pct=80.0, ax=None, title_pr
 
 
 
+
 import os
-import math
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -552,7 +552,7 @@ def line_utilization_share(
     network,
     thresholds=(75.0,),
     use_s_nom_opt=True,
-    plot=True,
+    plot=False,
     ax=None,
     title_prefix="",
     plot_threshold=None,
@@ -605,15 +605,6 @@ def line_utilization_share(
     avg.name = "AVERAGE"
     df = pd.concat([df, avg.to_frame().T])
 
-    # ── Console summary ───────────────────────────────────────────────────────
-    label = title_prefix or "network"
-    summary = " | ".join(
-        f">={t:g}%: {df.loc['AVERAGE', f'pct_year_above_{t:g}']:.1f}% of year"
-        for t in thresholds
-    )
-    print(f"[{label}] Average across {len(df) - 1} lines, {total_hours:.0f} h | {summary}")
-
-    # ── Plot ──────────────────────────────────────────────────────────────────
     if plot:
         pt = float(plot_threshold) if plot_threshold is not None else thresholds[0]
         col = f"pct_year_above_{pt:g}"
@@ -626,9 +617,7 @@ def line_utilization_share(
             fig, ax = plt.subplots(figsize=(10, max(4, len(data) * 0.3)))
 
         colors = plt.cm.RdYlGn_r(data.values / 100.0)
-        bars = ax.barh(
-            data.index, data.values, color=colors, edgecolor="white", height=0.7
-        )
+        ax.barh(data.index, data.values, color=colors, edgecolor="white", height=0.7)
         ax.axvline(
             df.loc["AVERAGE", col],
             color="#333333",
@@ -636,15 +625,6 @@ def line_utilization_share(
             linestyle="--",
             label=f"Average ({df.loc['AVERAGE', col]:.1f}%)",
         )
-        for bar, val in zip(bars, data.values):
-            ax.text(
-                bar.get_width() + 0.5,
-                bar.get_y() + bar.get_height() / 2,
-                f"{val:.1f}%",
-                va="center",
-                fontsize=7,
-            )
-
         ax.set_xlim(0, 105)
         ax.set_xlabel(f"% of year loaded at or above {pt:g}% of rated capacity")
         ax.set_title(
@@ -662,43 +642,102 @@ def line_utilization_share(
     return df
 
 
-# ── Plot all scenarios in a single multi-subplot figure ──────────────────────
-nets_dict = scenario_nets if "scenario_nets" in globals() else solve_Scenarios
-scenario_list = scenarios if "scenarios" in globals() else list(nets_dict.keys())
+def plot_all_scenarios_line_loading(
+    scenario_nets: dict,
+    scenarios=None,
+    mode: str = "max_loading",       # "max_loading" or "exceedance"
+    exceed_threshold: float = 50.0,  # used when mode == "exceedance"
+    thresholds=(50.0, 75.0, 90.0),
+    use_s_nom_opt: bool = True,
+    sort_by_scenario: str = "Base",
+    top_n: int | None = None,
+    save_path: str | None = "Images/All_Scenarios_Line_Loading.pdf",
+):
+    """
+    Plot a single grouped bar chart across all scenarios for every line:
+      - mode="max_loading": max line loading (% of rated capacity)
+      - mode="exceedance": % of year loaded >= `exceed_threshold` (% of rated capacity)
+    """
+    scen_list = list(scenarios) if scenarios is not None else list(scenario_nets.keys())
+    all_thresh = sorted({float(t) for t in thresholds} | ({float(exceed_threshold)} if mode == "exceedance" else set()))
 
-n_scenarios = len(scenario_list)
-ncols = 3
-nrows = max(1, math.ceil(n_scenarios / ncols))
+    util_dfs = {}
+    series_map = {}
 
-ref_net = nets_dict.get("Base") or nets_dict[scenario_list[0]]
-n_lines = len(ref_net.lines)
-subplot_h = max(5.0, n_lines * 0.25)
+    for sen in scen_list:
+        df_u = line_utilization_share(
+            scenario_nets[sen],
+            thresholds=tuple(all_thresh),
+            use_s_nom_opt=use_s_nom_opt,
+            plot=False,
+            title_prefix=sen,
+        )
+        line_df = df_u.drop(index="AVERAGE", errors="ignore")
+        util_dfs[sen] = line_df
 
-fig, axes = plt.subplots(nrows, ncols, figsize=(6.5 * ncols, subplot_h * nrows))
-fig.patch.set_facecolor("#f5f5f0")
-axes_flat = list(axes.flatten()) if hasattr(axes, "flatten") else [axes]
+        if mode == "max_loading":
+            series_map[sen] = line_df["max_loading_pct"]
+        elif mode == "exceedance":
+            col = f"pct_year_above_{float(exceed_threshold):g}"
+            series_map[sen] = line_df[col]
+        else:
+            raise ValueError("mode must be 'max_loading' or 'exceedance'")
 
-all_utilization_dfs = {}
-for i, sen in enumerate(scenario_list):
-    ax = axes_flat[i]
-    network = nets_dict[sen]
-    df_util = line_utilization_share(
-        network,
-        thresholds=(50.0, 75.0, 90.0),
-        use_s_nom_opt=True,
-        plot=True,
-        ax=ax,
-        title_prefix=sen,
-        plot_threshold=75.0,
-    )
-    all_utilization_dfs[sen] = df_util
+    plot_df = pd.DataFrame(series_map).fillna(0.0)
 
-for j in range(n_scenarios, len(axes_flat)):
-    axes_flat[j].axis("off")
+    # Order lines consistently across scenarios
+    sort_col = sort_by_scenario if sort_by_scenario in plot_df.columns else plot_df.columns[0]
+    plot_df = plot_df.sort_values(by=sort_col, ascending=False)
+    if top_n is not None:
+        plot_df = plot_df.head(top_n)
 
-#os.makedirs("Images", exist_ok=True)
-plt.tight_layout()
-#plt.savefig("Images/Line_Utilization_Share.pdf", dpi=300, bbox_inches="tight")
-plt.show()
+    n_lines = len(plot_df)
+    n_scen = len(plot_df.columns)
+    x = np.arange(n_lines)
+    width = 0.82 / max(1, n_scen)
+
+    fig, ax = plt.subplots(figsize=(max(14, n_lines * 0.45), 6.5))
+    cmap = plt.cm.tab10.colors
+
+    for i, sen in enumerate(plot_df.columns):
+        offset = (i - n_scen / 2) * width + width / 2
+        ax.bar(
+            x + offset,
+            plot_df[sen].to_numpy(dtype=float),
+            width=width,
+            label=sen,
+            color=cmap[i % len(cmap)],
+            edgecolor="white",
+            linewidth=0.4,
+        )
+
+    if mode == "max_loading":
+        ylabel = "Max Line Loading (% of Rated Capacity)"
+        title = "Maximum Line Loading Across All Scenarios"
+        ax.axhline(100.0, color="#cc0000", linestyle="--", linewidth=1.2, alpha=0.8, label="100% Rating")
+    else:
+        ylabel = f"% of Year Loaded >= {float(exceed_threshold):g}% of Rating"
+        title = f"Line Loading Exceedance (>= {float(exceed_threshold):g}% of Rating) Across Scenarios"
+
+    ax.set_xticks(x)
+    ax.set_xticklabels(plot_df.index, rotation=75, ha="right", fontsize=8)
+    ax.set_ylabel(ylabel, fontsize=11)
+    ax.set_xlabel("Transmission Line", fontsize=11)
+    ax.set_title(title, fontsize=13, fontweight="bold")
+    ax.grid(axis="y", linestyle=":", alpha=0.6)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.legend(title="Scenario", bbox_to_anchor=(1.01, 1.0), loc="upper left", fontsize=9)
+
+    plt.tight_layout()
+    if save_path:
+        os.makedirs(os.path.dirname(save_path) or ".", exist_ok=True)
+        plt.savefig(save_path, dpi=300, bbox_inches="tight")
+    plt.show()
+
+    return plot_df, util_dfs
+
+
+
+
 
 
