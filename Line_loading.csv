@@ -1,0 +1,9 @@
+Scenario,Mean Loading (%),Max Loading (%),Avg % Year >= 50%,Avg Hours >= 50%,Avg % Year >= 75%,Avg Hours >= 75%,Avg % Year >= 90%,Avg Hours >= 90%
+Base,48.13,70.0,49.62,4346.51,,,,
+Low Discharge,47.74,70.0,49.93,4373.61,,,,
+High Discharge,47.4,70.0,48.92,4285.32,,,,
+High Load Growth,48.31,70.0,49.89,4370.24,,,,
+Low Load Growth,47.8,70.0,48.7,4266.12,,,,
+Low IEX,48.17,70.0,49.72,4355.15,,,,
+High IEX,48.15,70.0,49.65,4349.07,,,,
+Security Constraint,60.94,88.53,60.43,5293.9,,,,

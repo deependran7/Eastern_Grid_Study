@@ -540,51 +540,40 @@ def check_line_loading(network, snapshot=None, limit_pct=80.0, ax=None, title_pr
     return df
 
 
+
+import os
+import math
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
 
-def line_utilization_share(network, thresholds=(75.0,), use_s_nom_opt=True,
-                           plot=True, ax=None, title_prefix="", plot_threshold=None):
+def line_utilization_share(
+    network,
+    thresholds=(75.0,),
+    use_s_nom_opt=True,
+    plot=True,
+    ax=None,
+    title_prefix="",
+    plot_threshold=None,
+):
     """
     Percentage of the year each line is loaded above given % of its rated capacity.
-
-    Parameters
-    ----------
-    network        : pypsa.Network (after pf() or optimize())
-    thresholds     : float or iterable of float. Loading levels in % of rating,
-                     e.g. (50, 75, 90, 100). A snapshot counts when
-                     |p0| / rating * 100 >= threshold.
-    use_s_nom_opt  : bool. True uses s_nom_opt (falls back to s_nom where it is
-                     missing or zero); False uses s_nom.
-    plot           : bool. Draw a horizontal bar chart for one threshold.
-    ax             : matplotlib Axes or None.
-    title_prefix   : str. Prepended to the plot title (e.g. scenario name).
-    plot_threshold : float or None. Threshold shown in the plot
-                     (None = the first threshold).
-
-    Returns
-    -------
-    df : DataFrame indexed by line with
-         - rating_MVA
-         - mean_loading_pct, max_loading_pct
-         - hours_above_<t>  and  pct_year_above_<t>  for each threshold t
-         sorted by the first threshold's pct_year, descending.
-         A final 'AVERAGE' row gives the mean across lines.
     """
     if network.lines_t.p0.empty:
-        raise ValueError("network.lines_t.p0 is empty. Run network.pf() or network.optimize() first.")
+        raise ValueError(
+            "network.lines_t.p0 is empty. Run network.pf() or network.optimize() first."
+        )
 
     if np.isscalar(thresholds):
         thresholds = (thresholds,)
     thresholds = [float(t) for t in thresholds]
 
     # ── Rating ────────────────────────────────────────────────────────────────
-    rating = network.lines['s_nom'].copy()
-    if use_s_nom_opt and 's_nom_opt' in network.lines.columns:
-        opt = network.lines['s_nom_opt']
-        rating = opt.where(opt > 0, network.lines['s_nom'])
+    rating = network.lines["s_nom"].copy()
+    if use_s_nom_opt and "s_nom_opt" in network.lines.columns:
+        opt = network.lines["s_nom_opt"]
+        rating = opt.where(opt > 0, network.lines["s_nom"])
     rating = rating.replace(0, np.nan)
 
     # ── Loading per snapshot (% of rating) ────────────────────────────────────
@@ -593,65 +582,123 @@ def line_utilization_share(network, thresholds=(75.0,), use_s_nom_opt=True,
 
     # ── Snapshot weights (hours each snapshot represents) ─────────────────────
     w = network.snapshot_weightings
-    weights = w['objective'] if 'objective' in w.columns else w.iloc[:, 0]
+    weights = w["objective"] if "objective" in w.columns else w.iloc[:, 0]
     weights = weights.reindex(loading.index).fillna(1.0)
     total_hours = weights.sum()
 
     # ── Build results ─────────────────────────────────────────────────────────
     df = pd.DataFrame({
-        'rating_MVA': rating.round(1),
-        'mean_loading_pct': loading.mul(weights, axis=0).sum().div(total_hours).round(2),
-        'max_loading_pct': loading.max().round(2),
+        "rating_MVA": rating.round(1),
+        "mean_loading_pct": loading.mul(weights, axis=0).sum().div(total_hours).round(2),
+        "max_loading_pct": loading.max().round(2),
     })
 
     for t in thresholds:
         hours = (loading >= t).mul(weights, axis=0).sum()
-        df[f'hours_above_{t:g}'] = hours.round(1)
-        df[f'pct_year_above_{t:g}'] = (hours / total_hours * 100).round(2)
+        df[f"hours_above_{t:g}"] = hours.round(1)
+        df[f"pct_year_above_{t:g}"] = (hours / total_hours * 100).round(2)
 
-    first_col = f'pct_year_above_{thresholds[0]:g}'
+    first_col = f"pct_year_above_{thresholds[0]:g}"
     df = df.sort_values(first_col, ascending=False)
 
     avg = df.mean(numeric_only=True).round(2)
-    avg.name = 'AVERAGE'
+    avg.name = "AVERAGE"
     df = pd.concat([df, avg.to_frame().T])
 
     # ── Console summary ───────────────────────────────────────────────────────
     label = title_prefix or "network"
-    summary = " | ".join(f">={t:g}%: {df.loc['AVERAGE', f'pct_year_above_{t:g}']:.1f}% of year"
-                         for t in thresholds)
+    summary = " | ".join(
+        f">={t:g}%: {df.loc['AVERAGE', f'pct_year_above_{t:g}']:.1f}% of year"
+        for t in thresholds
+    )
     print(f"[{label}] Average across {len(df) - 1} lines, {total_hours:.0f} h | {summary}")
 
     # ── Plot ──────────────────────────────────────────────────────────────────
     if plot:
         pt = float(plot_threshold) if plot_threshold is not None else thresholds[0]
-        col = f'pct_year_above_{pt:g}'
+        col = f"pct_year_above_{pt:g}"
         if col not in df.columns:
             raise ValueError(f"plot_threshold {pt:g} not in thresholds {thresholds}")
 
-        data = df.drop(index='AVERAGE')[col].sort_values()
+        data = df.drop(index="AVERAGE")[col].sort_values()
         standalone = ax is None
         if standalone:
             fig, ax = plt.subplots(figsize=(10, max(4, len(data) * 0.3)))
 
         colors = plt.cm.RdYlGn_r(data.values / 100.0)
-        bars = ax.barh(data.index, data.values, color=colors, edgecolor='white', height=0.7)
-        ax.axvline(df.loc['AVERAGE', col], color='#333333', lw=1.5, linestyle='--',
-                   label=f"Average ({df.loc['AVERAGE', col]:.1f}%)")
+        bars = ax.barh(
+            data.index, data.values, color=colors, edgecolor="white", height=0.7
+        )
+        ax.axvline(
+            df.loc["AVERAGE", col],
+            color="#333333",
+            lw=1.5,
+            linestyle="--",
+            label=f"Average ({df.loc['AVERAGE', col]:.1f}%)",
+        )
         for bar, val in zip(bars, data.values):
-            ax.text(bar.get_width() + 0.5, bar.get_y() + bar.get_height() / 2,
-                    f'{val:.1f}%', va='center', fontsize=7)
+            ax.text(
+                bar.get_width() + 0.5,
+                bar.get_y() + bar.get_height() / 2,
+                f"{val:.1f}%",
+                va="center",
+                fontsize=7,
+            )
 
         ax.set_xlim(0, 105)
-        ax.set_xlabel(f'% of year loaded at or above {pt:g}% of rated capacity')
-        ax.set_title(f'{title_prefix}\nTime above {pt:g}% of rating', fontsize=11, fontweight='bold')
-        ax.legend(fontsize=8, loc='lower right')
-        ax.grid(axis='x', linestyle='--', linewidth=0.4, alpha=0.8)
+        ax.set_xlabel(f"% of year loaded at or above {pt:g}% of rated capacity")
+        ax.set_title(
+            f"{title_prefix}\nTime above {pt:g}% of rating",
+            fontsize=11,
+            fontweight="bold",
+        )
+        ax.legend(fontsize=8, loc="lower right")
+        ax.grid(axis="x", linestyle="--", linewidth=0.4, alpha=0.8)
         ax.tick_params(labelsize=7)
         if standalone:
             plt.tight_layout()
             plt.show()
 
     return df
+
+
+# ── Plot all scenarios in a single multi-subplot figure ──────────────────────
+nets_dict = scenario_nets if "scenario_nets" in globals() else solve_Scenarios
+scenario_list = scenarios if "scenarios" in globals() else list(nets_dict.keys())
+
+n_scenarios = len(scenario_list)
+ncols = 3
+nrows = max(1, math.ceil(n_scenarios / ncols))
+
+ref_net = nets_dict.get("Base") or nets_dict[scenario_list[0]]
+n_lines = len(ref_net.lines)
+subplot_h = max(5.0, n_lines * 0.25)
+
+fig, axes = plt.subplots(nrows, ncols, figsize=(6.5 * ncols, subplot_h * nrows))
+fig.patch.set_facecolor("#f5f5f0")
+axes_flat = list(axes.flatten()) if hasattr(axes, "flatten") else [axes]
+
+all_utilization_dfs = {}
+for i, sen in enumerate(scenario_list):
+    ax = axes_flat[i]
+    network = nets_dict[sen]
+    df_util = line_utilization_share(
+        network,
+        thresholds=(50.0, 75.0, 90.0),
+        use_s_nom_opt=True,
+        plot=True,
+        ax=ax,
+        title_prefix=sen,
+        plot_threshold=75.0,
+    )
+    all_utilization_dfs[sen] = df_util
+
+for j in range(n_scenarios, len(axes_flat)):
+    axes_flat[j].axis("off")
+
+#os.makedirs("Images", exist_ok=True)
+plt.tight_layout()
+#plt.savefig("Images/Line_Utilization_Share.pdf", dpi=300, bbox_inches="tight")
+plt.show()
 
 
