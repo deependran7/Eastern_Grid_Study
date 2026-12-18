@@ -231,7 +231,7 @@ def Network_Base(
         )
 
     # 9. Hydro generator costs
-    hydro_lifetime = 40
+    hydro_lifetime = 30 ### 35 years licdnse and 5 years construction
     discount_rate = 0.085
     hydro_mask = n.generators["carrier"] == "Hydro"
     n.generators.loc[hydro_mask, "capital_cost"] = generator_capital_cost(
