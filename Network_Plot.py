@@ -738,6 +738,124 @@ def plot_all_scenarios_line_loading(
 
 
 
+import os
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
 
+
+def plot_all_scenarios_line_loading_Base(
+    scenario_nets: dict,
+    scenarios=None,
+    mode: str = "max_loading",       # "max_loading" or "exceedance"
+    exceed_threshold: float = 50.0,  # used when mode == "exceedance"
+    base_scenario: str = "Base",     # reference capacity for ALL scenarios
+    use_s_nom_opt: bool = True,
+    top_n: int | None = None,
+    save_path: str | None = "Images/Supp_All_Scenarios_Line_Loading_BaseCapacity.pdf",
+):
+    """
+    Grouped bar chart of line loading in every scenario, measured against
+    the line capacity of the base scenario:
+      - mode="max_loading": peak flow as % of base capacity
+      - mode="exceedance": % of year with flow >= exceed_threshold % of base capacity
+    """
+    if mode not in ("max_loading", "exceedance"):
+        raise ValueError("mode must be 'max_loading' or 'exceedance'")
+    if base_scenario not in scenario_nets:
+        raise KeyError(f"Base scenario '{base_scenario}' not found in scenario_nets")
+
+    scen_list = list(scenarios) if scenarios is not None else list(scenario_nets)
+    if base_scenario not in scen_list:
+        scen_list.insert(0, base_scenario)
+
+    # Reference capacity (MVA) taken only from the base scenario
+    cap_col = "s_nom_opt" if use_s_nom_opt else "s_nom"
+    base_cap = scenario_nets[base_scenario].lines[cap_col].replace(0, np.nan)
+
+    exceed_col = f"pct_year_above_{float(exceed_threshold):g}"
+    util_dfs, series_map = {}, {}
+
+    for sen in scen_list:
+        n = scenario_nets[sen]
+
+        # Larger of the two line-end flows in each snapshot
+        p0 = n.lines_t.p0
+        p1 = n.lines_t.p1.reindex(columns=p0.columns)
+        flow = pd.DataFrame(
+            np.maximum(p0.abs().to_numpy(), p1.abs().to_numpy()),
+            index=p0.index,
+            columns=p0.columns,
+        )
+
+        loading = flow.div(base_cap.reindex(flow.columns), axis=1) * 100.0
+
+        weights = n.snapshot_weightings["generators"].reindex(loading.index)
+        above = loading.ge(exceed_threshold - 1e-6)
+
+        df_u = pd.DataFrame({
+            "base_capacity_mva": base_cap.reindex(flow.columns),
+            "max_flow_mw": flow.max(),
+            "max_loading_pct": loading.max(),
+            exceed_col: above.mul(weights, axis=0).sum() / weights.sum() * 100.0,
+        })
+        df_u.loc[df_u["base_capacity_mva"].isna(), exceed_col] = np.nan
+
+        util_dfs[sen] = df_u
+        series_map[sen] = df_u["max_loading_pct" if mode == "max_loading" else exceed_col]
+
+    plot_df = pd.DataFrame(series_map)
+
+    # Drop lines with no base capacity, then order by the base scenario
+    plot_df = plot_df.loc[plot_df.index.intersection(base_cap.dropna().index)]
+    plot_df = plot_df.sort_values(by=base_scenario, ascending=False)
+    if top_n is not None:
+        plot_df = plot_df.head(top_n)
+
+    n_lines, n_scen = plot_df.shape
+    x = np.arange(n_lines)
+    width = 0.82 / max(1, n_scen)
+
+    fig, ax = plt.subplots(figsize=(max(14, n_lines * 0.45), 6.5))
+    cmap = plt.cm.tab10.colors
+
+    for i, sen in enumerate(plot_df.columns):
+        offset = (i - n_scen / 2) * width + width / 2
+        ax.bar(
+            x + offset,
+            plot_df[sen].to_numpy(dtype=float),
+            width=width,
+            label=sen,
+            color=cmap[i % len(cmap)],
+            edgecolor="white",
+            linewidth=0.4,
+        )
+
+    if mode == "max_loading":
+        ylabel = f"Max Line Loading (% of {base_scenario} Capacity)"
+        title = f"Maximum Line Loading Relative to {base_scenario} Scenario Capacity"
+        ax.axhline(100.0, color="#cc0000", linestyle="--", linewidth=1.2,
+                   alpha=0.8, label=f"100% of {base_scenario} Capacity")
+    else:
+        ylabel = f"% of Year with Loading >= {float(exceed_threshold):g}%"
+        title = (f"Line Loading Exceedance (>= {float(exceed_threshold):g}% of "
+                 f"{base_scenario} Capacity)")
+
+    ax.set_xticks(x)
+    ax.set_xticklabels(plot_df.index, rotation=75, ha="right", fontsize=8)
+    ax.set_ylabel(ylabel, fontsize=11)
+    ax.set_xlabel("Transmission Line", fontsize=11)
+    ax.set_title(title, fontsize=13, fontweight="bold")
+    ax.grid(axis="y", linestyle=":", alpha=0.6)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.legend(title="Scenario", bbox_to_anchor=(1.01, 1.0), loc="upper left", fontsize=9)
+
+    plt.tight_layout()
+    if save_path:
+        os.makedirs(os.path.dirname(save_path) or ".", exist_ok=True)
+        plt.savefig(save_path, dpi=300, bbox_inches="tight")
+    plt.show()
+
+    return plot_df, util_dfs
 
 
